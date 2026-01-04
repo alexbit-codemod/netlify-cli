@@ -1,3 +1,4 @@
+import { regex } from "arkregex";
 import { Buffer } from 'buffer'
 import { basename, extname } from 'path'
 import { version as nodeVersion } from 'process'
@@ -328,7 +329,7 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in route && route.expression !== undefined) {
-        const regex = new RegExp(route.expression)
+        const regex = regex(route.expression)
 
         return regex.test(path)
       }
@@ -346,7 +347,7 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in excludedRoute && excludedRoute.expression !== undefined) {
-        const regex = new RegExp(excludedRoute.expression)
+        const regex = regex(excludedRoute.expression)
 
         return regex.test(path)
       }

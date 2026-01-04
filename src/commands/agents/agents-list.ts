@@ -1,3 +1,4 @@
+import { regex } from "arkregex";
 import type { OptionValues } from 'commander'
 import AsciiTable from 'ascii-table'
 
@@ -140,7 +141,7 @@ export const agentsList = async (options: AgentListOptions, command: BaseCommand
       const plainStatus = status.toUpperCase()
       const coloredStatus = formatStatus(status)
       // Use word boundary regex to avoid partial matches
-      const regex = new RegExp(`\\b${plainStatus}\\b`, 'g')
+      const regex = regex(`\\b${plainStatus}\\b`, 'g')
       tableOutput = tableOutput.replace(regex, coloredStatus)
     })
 
