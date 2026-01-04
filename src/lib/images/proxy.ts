@@ -1,3 +1,4 @@
+import { regex } from "arkregex";
 import type { IncomingMessage } from 'http'
 
 import express from 'express'
@@ -45,7 +46,7 @@ export const parseAllRemoteImages = function (config: Pick<NormalizedCachedConfi
 
   for (const patternString of remoteImages) {
     try {
-      const urlRegex = new RegExp(patternString)
+      const urlRegex = regex(patternString)
       remotePatterns.push(urlRegex)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'An unknown error occurred'
