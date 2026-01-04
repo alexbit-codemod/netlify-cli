@@ -1,3 +1,4 @@
+import { regex } from "arkregex";
 import { readFile } from 'fs/promises'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
@@ -264,7 +265,7 @@ export class EdgeFunctionsRegistry {
     })
     const routes = [...manifest.routes, ...manifest.post_cache_routes].map((route) => ({
       ...route,
-      pattern: new RegExp(route.pattern),
+      pattern: regex(route.pattern),
     }))
 
     return { declarationsWithoutFunction, manifest, routes, unroutedFunctions }
@@ -443,7 +444,7 @@ export class EdgeFunctionsRegistry {
           }
 
           if (headerValueString && headerMatch?.matcher === 'regex') {
-            const pattern = new RegExp(headerMatch.pattern)
+            const pattern = regex(headerMatch.pattern)
 
             return pattern.test(headerValueString)
           }
@@ -457,13 +458,13 @@ export class EdgeFunctionsRegistry {
       }
 
       const isExcludedForFunction = this.manifest?.function_config[route.function]?.excluded_patterns?.some((pattern) =>
-        new RegExp(pattern).test(urlPath),
+        regex(pattern).test(urlPath),
       )
       if (isExcludedForFunction) {
         return
       }
 
-      const isExcludedForRoute = route.excluded_patterns.some((pattern) => new RegExp(pattern).test(urlPath))
+      const isExcludedForRoute = route.excluded_patterns.some((pattern) => regex(pattern).test(urlPath))
       if (isExcludedForRoute) {
         return
       }
