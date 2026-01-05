@@ -2,6 +2,7 @@ import type { IncomingMessage } from 'http'
 
 import express from 'express'
 import { createIPX, ipxFSStorage, ipxHttpStorage, createIPXNodeServer } from 'ipx'
+import { regex } from 'arkregex'
 
 import { log, NETLIFYDEVERR, type NormalizedCachedConfigConfig } from '../../utils/command-helpers.js'
 import { getProxyUrl } from '../../utils/proxy.js'
@@ -45,7 +46,8 @@ export const parseAllRemoteImages = function (config: Pick<NormalizedCachedConfi
 
   for (const patternString of remoteImages) {
     try {
-      const urlRegex = new RegExp(patternString)
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+      const urlRegex = regex(patternString as Parameters<typeof regex>[0]) as RegExp
       remotePatterns.push(urlRegex)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'An unknown error occurred'

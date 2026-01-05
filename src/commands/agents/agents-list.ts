@@ -1,5 +1,6 @@
 import type { OptionValues } from 'commander'
 import AsciiTable from 'ascii-table'
+import { regex as arkregex } from 'arkregex'
 
 import { chalk, logAndThrowError, log, logJson } from '../../utils/command-helpers.js'
 import { startSpinner, stopSpinner } from '../../lib/spinner.js'
@@ -140,7 +141,11 @@ export const agentsList = async (options: AgentListOptions, command: BaseCommand
       const plainStatus = status.toUpperCase()
       const coloredStatus = formatStatus(status)
       // Use word boundary regex to avoid partial matches
-      const regex = new RegExp(`\\b${plainStatus}\\b`, 'g')
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+      const regex = arkregex(
+        `\\b${plainStatus}\\b` as Parameters<typeof arkregex>[0],
+        'g' as Parameters<typeof arkregex>[1] | undefined,
+      ) as RegExp
       tableOutput = tableOutput.replace(regex, coloredStatus)
     })
 

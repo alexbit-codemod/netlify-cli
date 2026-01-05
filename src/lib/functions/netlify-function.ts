@@ -6,6 +6,7 @@ import type { ExtendedRoute, Route } from '@netlify/zip-it-and-ship-it'
 import type { MemoizeCache } from '@netlify/dev-utils'
 import CronParser from 'cron-parser'
 import semver from 'semver'
+import { regex as arkregex } from 'arkregex'
 
 import { logAndThrowError, type NormalizedCachedConfigConfig } from '../../utils/command-helpers.js'
 import { BACKGROUND } from '../../utils/functions/get-functions.js'
@@ -328,7 +329,8 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in route && route.expression !== undefined) {
-        const regex = new RegExp(route.expression)
+        // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+        const regex = arkregex(route.expression as Parameters<typeof arkregex>[0]) as RegExp
 
         return regex.test(path)
       }
@@ -346,7 +348,8 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in excludedRoute && excludedRoute.expression !== undefined) {
-        const regex = new RegExp(excludedRoute.expression)
+        // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+        const regex = arkregex(excludedRoute.expression as Parameters<typeof arkregex>[0]) as RegExp
 
         return regex.test(path)
       }
