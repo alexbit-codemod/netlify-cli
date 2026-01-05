@@ -6,6 +6,7 @@ import { startSpinner, stopSpinner } from '../../lib/spinner.js'
 import type BaseCommand from '../base-command.js'
 import type { AgentRunner, AgentRunnerSession } from './types.js'
 import { formatDuration, formatStatus, truncateText, getAgentName } from './utils.js'
+import { regex as arkregex } from 'arkregex'
 
 interface AgentListOptions extends OptionValues {
   status?: string
@@ -136,11 +137,12 @@ export const agentsList = async (options: AgentListOptions, command: BaseCommand
     })
 
     // Apply color replacements
+    // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
     statusReplacements.forEach((status) => {
       const plainStatus = status.toUpperCase()
       const coloredStatus = formatStatus(status)
       // Use word boundary regex to avoid partial matches
-      const regex = new RegExp(`\\b${plainStatus}\\b`, 'g')
+      const regex = arkregex(`\\b${plainStatus}\\b` as Parameters<typeof arkregex>[0], 'g') as RegExp
       tableOutput = tableOutput.replace(regex, coloredStatus)
     })
 
