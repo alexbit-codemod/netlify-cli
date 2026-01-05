@@ -14,7 +14,7 @@ import type { AIGatewayContext } from '@netlify/ai/bootstrap'
 import type { ServerSettings } from '../../utils/types.js'
 
 import type { BaseBuildResult, InvokeFunctionResult, Runtime } from './runtimes/index.js'
-import { regex as arkregex } from "arkregex";
+import { regex as arkregex } from 'arkregex'
 
 export interface InvocationError {
   errorMessage: string

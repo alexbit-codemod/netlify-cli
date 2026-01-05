@@ -28,7 +28,7 @@ import {
   getInternalEdgeFunctionsDirectory,
   getUserEdgeFunctionsDirectory,
 } from './get-directories.js'
-import { regex } from "arkregex";
+import { regex } from 'arkregex'
 
 type DependencyCache = Record<string, string[]>
 type EdgeFunctionEvent = 'buildError' | 'loaded' | 'reloaded' | 'reloading' | 'removed'
@@ -420,9 +420,9 @@ export class EdgeFunctionsRegistry {
     const routeIndexes: number[] = []
 
     // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
-// TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
-// TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
-this.routes.forEach((route, index) => {
+    // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+    // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+    this.routes.forEach((route, index) => {
       if (route.methods && route.methods.length !== 0 && !route.methods.includes(method)) {
         return
       }
@@ -467,7 +467,9 @@ this.routes.forEach((route, index) => {
         return
       }
 
-      const isExcludedForRoute = route.excluded_patterns.some((pattern) => (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath))
+      const isExcludedForRoute = route.excluded_patterns.some((pattern) =>
+        (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath),
+      )
       if (isExcludedForRoute) {
         return
       }

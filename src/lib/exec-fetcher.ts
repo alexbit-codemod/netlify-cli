@@ -6,7 +6,7 @@ import { isexe } from 'isexe'
 
 import { NETLIFYDEVWARN, logAndThrowError, getTerminalLink, log } from '../utils/command-helpers.js'
 import execa from '../utils/execa.js'
-import { regex } from "arkregex";
+import { regex } from 'arkregex'
 
 const isWindows = () => process.platform === 'win32'
 

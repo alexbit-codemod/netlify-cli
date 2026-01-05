@@ -6,7 +6,7 @@ import { createIPX, ipxFSStorage, ipxHttpStorage, createIPXNodeServer } from 'ip
 import { log, NETLIFYDEVERR, type NormalizedCachedConfigConfig } from '../../utils/command-helpers.js'
 import { getProxyUrl } from '../../utils/proxy.js'
 import type { ServerSettings } from '../../utils/types.d.ts'
-import { regex } from "arkregex";
+import { regex } from 'arkregex'
 
 export const IMAGE_URL_PATTERN = '/.netlify/images'
 
