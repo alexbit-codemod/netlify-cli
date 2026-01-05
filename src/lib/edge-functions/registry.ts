@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url'
 import type { Declaration, EdgeFunction, FunctionConfig, Manifest, ModuleGraph } from '@netlify/edge-bundler'
 import type { AIGatewayContext } from '@netlify/ai/bootstrap'
 import { watchDebounced } from '@netlify/dev-utils'
+import { regex } from 'arkregex'
 
 import BaseCommand from '../../commands/base-command.js'
 import {
@@ -262,9 +263,10 @@ export class EdgeFunctionsRegistry {
       functions: this.functions,
       featureFlags: this.featureFlags,
     })
+    // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
     const routes = [...manifest.routes, ...manifest.post_cache_routes].map((route) => ({
       ...route,
-      pattern: new RegExp(route.pattern),
+      pattern: regex(route.pattern as Parameters<typeof regex>[0]) as RegExp,
     }))
 
     return { declarationsWithoutFunction, manifest, routes, unroutedFunctions }
@@ -443,7 +445,8 @@ export class EdgeFunctionsRegistry {
           }
 
           if (headerValueString && headerMatch?.matcher === 'regex') {
-            const pattern = new RegExp(headerMatch.pattern)
+            // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+            const pattern = regex(headerMatch.pattern as Parameters<typeof regex>[0]) as RegExp
 
             return pattern.test(headerValueString)
           }
@@ -456,14 +459,18 @@ export class EdgeFunctionsRegistry {
         }
       }
 
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
       const isExcludedForFunction = this.manifest?.function_config[route.function]?.excluded_patterns?.some((pattern) =>
-        new RegExp(pattern).test(urlPath),
+        (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath),
       )
       if (isExcludedForFunction) {
         return
       }
 
-      const isExcludedForRoute = route.excluded_patterns.some((pattern) => new RegExp(pattern).test(urlPath))
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+      const isExcludedForRoute = route.excluded_patterns.some((pattern) =>
+        (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath),
+      )
       if (isExcludedForRoute) {
         return
       }

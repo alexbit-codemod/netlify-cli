@@ -3,6 +3,7 @@ import process from 'process'
 
 import { fetchLatest, fetchVersion, newerVersion, updateAvailable } from 'gh-release-fetch'
 import { isexe } from 'isexe'
+import { regex } from 'arkregex'
 
 import { NETLIFYDEVWARN, logAndThrowError, getTerminalLink, log } from '../utils/command-helpers.js'
 import execa from '../utils/execa.js'
@@ -68,7 +69,8 @@ export const shouldFetchLatestVersion = async ({
     return false
   }
 
-  const match = stdout.match(new RegExp(pattern))
+  // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+  const match = stdout.match(regex(pattern as Parameters<typeof regex>[0]) as RegExp)
   if (!match) {
     return false
   }
