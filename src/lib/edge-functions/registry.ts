@@ -28,6 +28,7 @@ import {
   getInternalEdgeFunctionsDirectory,
   getUserEdgeFunctionsDirectory,
 } from './get-directories.js'
+import { regex } from 'arkregex'
 
 type DependencyCache = Record<string, string[]>
 type EdgeFunctionEvent = 'buildError' | 'loaded' | 'reloaded' | 'reloading' | 'removed'
@@ -264,7 +265,8 @@ export class EdgeFunctionsRegistry {
     })
     const routes = [...manifest.routes, ...manifest.post_cache_routes].map((route) => ({
       ...route,
-      pattern: new RegExp(route.pattern),
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+      pattern: regex(route.pattern as Parameters<typeof regex>[0]) as RegExp,
     }))
 
     return { declarationsWithoutFunction, manifest, routes, unroutedFunctions }
@@ -443,7 +445,8 @@ export class EdgeFunctionsRegistry {
           }
 
           if (headerValueString && headerMatch?.matcher === 'regex') {
-            const pattern = new RegExp(headerMatch.pattern)
+            // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+            const pattern = regex(headerMatch.pattern as Parameters<typeof regex>[0]) as RegExp
 
             return pattern.test(headerValueString)
           }
@@ -457,13 +460,17 @@ export class EdgeFunctionsRegistry {
       }
 
       const isExcludedForFunction = this.manifest?.function_config[route.function]?.excluded_patterns?.some((pattern) =>
-        new RegExp(pattern).test(urlPath),
+        // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+        (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath),
       )
       if (isExcludedForFunction) {
         return
       }
 
-      const isExcludedForRoute = route.excluded_patterns.some((pattern) => new RegExp(pattern).test(urlPath))
+      // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+      const isExcludedForRoute = route.excluded_patterns.some((pattern) =>
+        (regex(pattern as Parameters<typeof regex>[0]) as RegExp).test(urlPath),
+      )
       if (isExcludedForRoute) {
         return
       }
