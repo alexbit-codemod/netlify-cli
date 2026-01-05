@@ -14,6 +14,7 @@ import type { AIGatewayContext } from '@netlify/ai/bootstrap'
 import type { ServerSettings } from '../../utils/types.js'
 
 import type { BaseBuildResult, InvokeFunctionResult, Runtime } from './runtimes/index.js'
+import { regex as arkregex } from 'arkregex'
 
 export interface InvocationError {
   errorMessage: string
@@ -328,7 +329,8 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in route && route.expression !== undefined) {
-        const regex = new RegExp(route.expression)
+        // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+        const regex = arkregex(route.expression as Parameters<typeof arkregex>[0]) as RegExp
 
         return regex.test(path)
       }
@@ -346,7 +348,8 @@ export default class NetlifyFunction<BuildResult extends BaseBuildResult> {
       }
 
       if ('expression' in excludedRoute && excludedRoute.expression !== undefined) {
-        const regex = new RegExp(excludedRoute.expression)
+        // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+        const regex = arkregex(excludedRoute.expression as Parameters<typeof arkregex>[0]) as RegExp
 
         return regex.test(path)
       }

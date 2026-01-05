@@ -6,6 +6,7 @@ import { isexe } from 'isexe'
 
 import { NETLIFYDEVWARN, logAndThrowError, getTerminalLink, log } from '../utils/command-helpers.js'
 import execa from '../utils/execa.js'
+import { regex } from 'arkregex'
 
 const isWindows = () => process.platform === 'win32'
 
@@ -68,7 +69,8 @@ export const shouldFetchLatestVersion = async ({
     return false
   }
 
-  const match = stdout.match(new RegExp(pattern))
+  // TODO(arkregex): pattern/flags not statically known; typing may degrade. Consider regex.as<...>(...)
+  const match = stdout.match(regex(pattern as Parameters<typeof regex>[0]) as RegExp)
   if (!match) {
     return false
   }
