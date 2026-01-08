@@ -1,3 +1,4 @@
+import { regex } from "arkregex";
 import path from 'path'
 import process from 'process'
 
@@ -68,7 +69,7 @@ export const shouldFetchLatestVersion = async ({
     return false
   }
 
-  const match = stdout.match(new RegExp(pattern))
+  const match = stdout.match(regex(pattern))
   if (!match) {
     return false
   }
